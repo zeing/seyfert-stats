@@ -13,6 +13,7 @@ export type {
   StatsSnapshot,
   WorkerStats,
   ShardStats,
+  ShardStatus,
   CreateStatsReporterOptions,
   CreateClientStatsReporterOptions,
   StatsPluginOptions,

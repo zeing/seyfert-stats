@@ -25,8 +25,8 @@ async function expectRejectsWithMessage(
 
 function createMockSnapshot(): StatsSnapshot {
   const shards: ShardStats[] = [
-    { id: 0, workerId: 0, status: "ok", ping: 100, guilds: 10, members: 100 },
-    { id: 1, workerId: 0, status: "ok", ping: 120, guilds: 5, members: 50 },
+    { id: 0, workerId: 0, status: "ready", ping: 100, guilds: 10, members: 100 },
+    { id: 1, workerId: 0, status: "ready", ping: 120, guilds: 5, members: 50 },
   ];
 
   const workers: WorkerStats[] = [

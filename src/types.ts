@@ -1,9 +1,11 @@
 import type { Client, WorkerManager } from "seyfert";
 
+export type ShardStatus = "ready" | "connecting" | "disconnected";
+
 export interface ShardStats {
   id: number;
   workerId: number;
-  status: "ok" | "timeout" | "error";
+  status: ShardStatus;
   ping: number;
   guilds: number;
   members: number;

@@ -99,7 +99,7 @@ describe("createStatsPlugin", () => {
     expect(first?.shards[0]).toMatchObject({
       id: 4,
       workerId: 2,
-      status: "ok",
+      status: "ready",
       ping: 100,
       guilds: 2,
       members: 40,
@@ -108,7 +108,7 @@ describe("createStatsPlugin", () => {
     expect(first?.shards[1]).toMatchObject({
       id: 5,
       workerId: 2,
-      status: "ok",
+      status: "ready",
       ping: 100,
       guilds: 2,
       members: 30,

@@ -3,6 +3,8 @@ import type { Client, WorkerManager } from "seyfert";
 export interface MockShard {
   id: number;
   latency: number;
+  isReady: boolean;
+  isOpen: boolean;
 }
 
 export interface MockGuild {
@@ -44,6 +46,8 @@ export function createMockShard(id: number, options: Partial<MockShard> = {}): M
   return {
     id,
     latency: options.latency ?? 100,
+    isReady: options.isReady ?? true,
+    isOpen: options.isOpen ?? true,
   };
 }
 
@@ -90,11 +94,16 @@ export function createMockClient(
   return client as unknown as Client;
 }
 
-export function createMockWorkerClient(workerId = 0): MockWorkerClient {
-  const shards = new Map<number, MockShard>([
-    [workerId * 2, createMockShard(workerId * 2)],
-    [workerId * 2 + 1, createMockShard(workerId * 2 + 1)],
-  ]);
+export function createMockWorkerClient(
+  workerId = 0,
+  options: { shards?: Map<number, MockShard> } = {},
+): MockWorkerClient {
+  const shards =
+    options.shards ??
+    new Map<number, MockShard>([
+      [workerId * 2, createMockShard(workerId * 2)],
+      [workerId * 2 + 1, createMockShard(workerId * 2 + 1)],
+    ]);
   const guilds: MockGuild[] = [
     { id: String(workerId * 4 + 1), member_count: 15 },
     { id: String(workerId * 4 + 2), member_count: 25 },

@@ -6,7 +6,13 @@ import {
   type StatsReporter,
   type ClientStatsReporter,
 } from "../src/stats-reporter.js";
-import { createMockWorkerManager, createMockClient } from "./types.js";
+import {
+  createMockWorkerManager,
+  createMockClient,
+  createMockShard,
+  createMockWorkerClient,
+  type MockShard,
+} from "./types.js";
 
 describe("StatsReporter", () => {
   let manager: WorkerManager;
@@ -68,7 +74,7 @@ describe("StatsReporter", () => {
     for (const shard of snapshot.shards) {
       expect(shard.id).toBeGreaterThanOrEqual(0);
       expect(shard.workerId).toBeGreaterThanOrEqual(0);
-      expect(["ok", "timeout", "error"]).toContain(shard.status);
+      expect(["ready", "connecting", "disconnected"]).toContain(shard.status);
       expect(shard.ping).toBeGreaterThanOrEqual(-1);
       expect(shard.guilds).toBeGreaterThanOrEqual(0);
       expect(shard.members).toBeGreaterThanOrEqual(0);
@@ -196,6 +202,34 @@ describe("StatsReporter", () => {
     expect(reporter.isRunning()).toBe(false);
   });
 
+  it("should map shard gateway states and latency across workers", async () => {
+    const shardManager = createMockWorkerManager(1, {
+      tellWorker: (workerId, fn, vars) => {
+        const shards = new Map<number, MockShard>([
+          [0, createMockShard(0, { isReady: true, isOpen: true, latency: 42.6 })],
+          [1, createMockShard(1, { isReady: false, isOpen: true, latency: 80 })],
+          [2, createMockShard(2, { isReady: false, isOpen: false, latency: Number.NaN })],
+        ]);
+        return Promise.resolve(fn(createMockWorkerClient(workerId, { shards }), vars));
+      },
+    });
+
+    const stateReporter = createStatsReporter(shardManager, {
+      workerTimeout: 100,
+      includeGuildIds: false,
+    });
+
+    const snapshot = await stateReporter.collect();
+
+    expect(snapshot.shards).toMatchObject([
+      { id: 0, workerId: 0, status: "ready", ping: 43 },
+      { id: 1, workerId: 0, status: "connecting", ping: 80 },
+      { id: 2, workerId: 0, status: "disconnected", ping: -1 },
+    ]);
+
+    stateReporter.stop();
+  });
+
   it("should return null from flush when not running", async () => {
     const result = await reporter.flush();
     expect(result).toBeNull();
@@ -258,7 +292,7 @@ describe("ClientStatsReporter", () => {
     for (const shard of snapshot.shards) {
       expect(shard.id).toBeGreaterThanOrEqual(0);
       expect(shard.workerId).toBe(0);
-      expect(shard.status).toBe("ok");
+      expect(shard.status).toBe("ready");
       expect(shard.ping).toBeGreaterThanOrEqual(-1);
       expect(shard.guilds).toBeGreaterThanOrEqual(0);
       expect(shard.members).toBeGreaterThanOrEqual(0);
@@ -337,6 +371,30 @@ describe("ClientStatsReporter", () => {
     expect(snapshot).not.toBeNull();
     expect(snapshot?.manager.workerCount).toBe(1);
     expect(reporter.isRunning()).toBe(false);
+  });
+
+  it("should map shard gateway states and latency from client shards", async () => {
+    const customClient = createMockClient({
+      shards: new Map<number, MockShard>([
+        [0, createMockShard(0, { isReady: true, isOpen: true, latency: 55.4 })],
+        [1, createMockShard(1, { isReady: false, isOpen: true, latency: 120 })],
+        [2, createMockShard(2, { isReady: false, isOpen: false, latency: Number.NaN })],
+      ]),
+    });
+
+    const stateReporter = createClientStatsReporter(customClient, {
+      includeGuildIds: false,
+    });
+
+    const snapshot = await stateReporter.collect();
+
+    expect(snapshot.shards).toMatchObject([
+      { id: 0, workerId: 0, status: "ready", ping: 55 },
+      { id: 1, workerId: 0, status: "connecting", ping: 120 },
+      { id: 2, workerId: 0, status: "disconnected", ping: -1 },
+    ]);
+
+    stateReporter.stop();
   });
 
   it("should return null from flush when not running", async () => {

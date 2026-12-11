@@ -86,8 +86,8 @@ async function collectWorkerStats(
             const stat: ShardStats = {
               id: shard.id,
               workerId: vars.workerId,
-              status: "ok",
-              ping: shard.latency ?? -1,
+              status: shard.isReady ? "ready" : shard.isOpen ? "connecting" : "disconnected",
+              ping: Number.isFinite(shard.latency) ? Math.round(shard.latency) : -1,
               guilds: entry?.count ?? 0,
               members: entry?.members ?? 0,
             };
@@ -144,7 +144,7 @@ async function collectWorkerStats(
 
 export interface ProcessStatsSource {
   workerId: number;
-  shards: Iterable<{ id: number; latency?: number }>;
+  shards: Iterable<{ id: number; latency?: number; isReady?: boolean; isOpen?: boolean }>;
   guilds?: {
     valuesRaw?: () =>
       | Iterable<{ id: string; member_count?: number }>
@@ -182,8 +182,11 @@ export async function collectProcessStats(
     const stat: ShardStats = {
       id: shard.id,
       workerId: source.workerId,
-      status: "ok",
-      ping: shard.latency ?? -1,
+      status: shard.isReady ? "ready" : shard.isOpen ? "connecting" : "disconnected",
+      ping:
+        typeof shard.latency === "number" && Number.isFinite(shard.latency)
+          ? Math.round(shard.latency)
+          : -1,
       guilds: entry?.count ?? 0,
       members: entry?.members ?? 0,
     };

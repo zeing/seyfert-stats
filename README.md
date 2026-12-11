@@ -233,7 +233,7 @@ interface WorkerStats {
 interface ShardStats {
   id: number;
   workerId: number;
-  status: "ok" | "timeout" | "error";
+  status: "ready" | "connecting" | "disconnected";
   ping: number;
   guilds: number;
   members: number;
