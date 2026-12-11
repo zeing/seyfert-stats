@@ -1,0 +1,61 @@
+{
+  "name": "@zeing/seyfert-stats",
+  "version": "1.0.0",
+  "description": "Production-ready stats reporter for Seyfert v6+ Discord bots with WorkerManager and Client support",
+  "keywords": [
+    "bot",
+    "cluster",
+    "discord",
+    "metrics",
+    "seyfert",
+    "shard",
+    "stats",
+    "worker"
+  ],
+  "homepage": "https://github.com/zeing/seyfert-stats#readme",
+  "bugs": {
+    "url": "https://github.com/zeing/seyfert-stats/issues"
+  },
+  "license": "MIT",
+  "author": "Zeing",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeing/seyfert-stats"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "rm -rf dist && bun build src/index.ts --outdir dist --target node --external seyfert && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --type-aware --type-check",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "prepublishOnly": "bun run format:check && bun run lint && bun run typecheck && bun test && bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "latest",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "seyfert": "latest",
+    "typescript": "latest"
+  },
+  "peerDependencies": {
+    "seyfert": ">=6.0.0"
+  }
+}
