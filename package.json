@@ -46,9 +46,9 @@
     "test:watch": "bun test --watch",
     "prepublishOnly": "bun run format:check && bun run lint && bun run typecheck && bun test && bun run build",
     "publish:npm": "bun publish --access public",
-    "release:patch": "npm version patch && bun publish --access public && git push --follow-tags",
-    "release:minor": "npm version minor && bun publish --access public && git push --follow-tags",
-    "release:major": "npm version major && bun publish --access public && git push --follow-tags"
+    "release:patch": "npm version patch && bun publish --access public && git push --follow-tags && gh release create $(git describe --tags --abbrev=0) --generate-notes",
+    "release:minor": "npm version minor && bun publish --access public && git push --follow-tags && gh release create $(git describe --tags --abbrev=0) --generate-notes",
+    "release:major": "npm version major && bun publish --access public && git push --follow-tags && gh release create $(git describe --tags --abbrev=0) --generate-notes"
   },
   "devDependencies": {
     "@types/bun": "latest",
