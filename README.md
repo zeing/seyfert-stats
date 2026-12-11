@@ -1,6 +1,12 @@
 # @zeing/seyfert-stats
 
+[![npm version](https://img.shields.io/npm/v/@zeing/seyfert-stats.svg)](https://www.npmjs.com/package/@zeing/seyfert-stats)
+[![license](https://img.shields.io/npm/l/@zeing/seyfert-stats.svg)](./LICENSE)
+
 Production-ready stats reporter for **Seyfert v6+** Discord bots. Works with `WorkerManager` (threads/clusters), Seyfert's plugin system (`Client` & `WorkerClient`), and standalone `Client` instances.
+
+- **npm:** https://www.npmjs.com/package/@zeing/seyfert-stats
+- **GitHub:** https://github.com/zeing/seyfert-stats
 
 ## Features
 
