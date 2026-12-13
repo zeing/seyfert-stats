@@ -1,11 +1,11 @@
-# @zeing/seyfert-stats
+# seyfert-stats
 
-[![npm version](https://img.shields.io/npm/v/@zeing/seyfert-stats.svg)](https://www.npmjs.com/package/@zeing/seyfert-stats)
+[![npm version](https://img.shields.io/npm/v/seyfert-stats.svg)](https://www.npmjs.com/package/seyfert-stats)
 [![license](https://img.shields.io/github/license/zeing/seyfert-stats.svg)](./LICENSE)
 
 Production-ready stats reporter for **Seyfert v6+** Discord bots. Works with `WorkerManager` (threads/clusters), Seyfert's plugin system (`Client` & `WorkerClient`), and standalone `Client` instances.
 
-- **npm:** https://www.npmjs.com/package/@zeing/seyfert-stats
+- **npm:** https://www.npmjs.com/package/seyfert-stats
 - **GitHub:** https://github.com/zeing/seyfert-stats
 
 ## Features
@@ -29,13 +29,13 @@ Production-ready stats reporter for **Seyfert v6+** Discord bots. Works with `Wo
 ## Installation
 
 ```bash
-npm install @zeing/seyfert-stats
+npm install seyfert-stats
 # or
-bun add @zeing/seyfert-stats
+bun add seyfert-stats
 # or
-pnpm add @zeing/seyfert-stats
+pnpm add seyfert-stats
 # or
-yarn add @zeing/seyfert-stats
+yarn add seyfert-stats
 ```
 
 Peer dependency required:
@@ -50,7 +50,7 @@ npm install seyfert@^6.0.0
 
 ```typescript
 import { WorkerManager } from "seyfert";
-import { createStatsReporter, httpTransport } from "@zeing/seyfert-stats";
+import { createStatsReporter, httpTransport } from "seyfert-stats";
 
 const manager = new WorkerManager({
   // your manager config
@@ -83,7 +83,7 @@ Register `createStatsPlugin` in your `Client` or `WorkerClient` `plugins` array.
 
 ```typescript
 import { Client } from "seyfert";
-import { createStatsPlugin, httpTransport } from "@zeing/seyfert-stats";
+import { createStatsPlugin, httpTransport } from "seyfert-stats";
 
 const client = new Client({
   plugins: [
@@ -114,7 +114,7 @@ process.on("SIGTERM", async () => {
 
 ```typescript
 import { Client } from "seyfert";
-import { createClientStatsReporter, httpTransport } from "@zeing/seyfert-stats";
+import { createClientStatsReporter, httpTransport } from "seyfert-stats";
 
 const client = new Client({/* ... */});
 
@@ -298,7 +298,7 @@ Same as above but without `workerTimeout` (single process).
 ## Graceful Shutdown Example
 
 ```typescript
-import { createStatsReporter, httpTransport } from "@zeing/seyfert-stats";
+import { createStatsReporter, httpTransport } from "seyfert-stats";
 
 const reporter = createStatsReporter(manager, {
   transport: httpTransport({
